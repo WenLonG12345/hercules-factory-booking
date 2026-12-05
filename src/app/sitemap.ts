@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { landingPageSlugs } from "@/lib/landing-pages";
+import { landingPageSlugs, landingPagesUpdated } from "@/lib/landing-pages";
 import { siteUrl } from "@/lib/site";
 import { getLandingData } from "@/server/services/queries";
 
@@ -40,13 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: { languages },
   }));
 
-  // The search-landing pages. Their copy lives in the repo rather than the CMS,
-  // so the build date is genuinely their last edit — unlike the homepage above,
-  // stamping it here does not lie to Google.
+  // The search-landing pages. Their copy lives in the repo, so its last edit is
+  // a constant in that file. The build date would restamp them on every deploy,
+  // copy change or not, which teaches Google to ignore lastmod.
   const pages = landingPageSlugs.flatMap((slug) =>
     routing.locales.map((locale) => ({
       url: `${href(locale)}/${slug}`,
-      lastModified: new Date(),
+      lastModified: new Date(landingPagesUpdated),
       changeFrequency: "monthly" as const,
       priority: locale === routing.defaultLocale ? 0.9 : 0.7,
       alternates: {

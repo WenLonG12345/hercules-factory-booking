@@ -2,8 +2,8 @@
   "Metadata": {
     "title": "吉隆坡蕉赖泰拳馆 | Hercules Factory",
     "description": "位于吉隆坡蕉赖康乐花园（Taman Connaught）的泰拳馆。新手班、儿童班、拳手班与私人教练。WhatsApp 直接报名体验课。",
-    "ogTitle": "Hercules Factory — 蕉赖泰拳馆",
-    "ogDescription": "吉隆坡蕉赖泰拳，人人可练。新手、健身、拳手都适合。WhatsApp 报名。"
+    "ogTitle": "Hercules Factory：蕉赖泰拳馆，人人都能练",
+    "ogDescription": "吉隆坡蕉赖康乐花园的晚间泰拳课。新手、健身、拳手都适合，馆内提供拳套。WhatsApp 预约体验课。"
   },
   "Nav": {
     "why": "关于我们",
@@ -33,7 +33,10 @@
     "closingTitle": "全力训练。<br></br><accent>每个人</accent>都从零开始。",
     "closingBody": "告诉我们你的目标——新手入门、健身塑形，还是备战比赛。我们会替你安排合适的课程。",
     "seeClasses": "查看课程",
-    "mapTitle": "Hercules Factory 位置"
+    "mapTitle": "Hercules Factory 位置",
+    "classGuides": "第一次练泰拳？<beginners>看看第一堂课会发生什么</beginners>。想帮孩子报名？<kids>了解周日儿童班怎么上</kids>。",
+    "reviewsCount": "Google 上共 {count} 条评价",
+    "reviewsSelected": "精选 Google 评价"
   },
   "Fab": {
     "googleReview": "写 Google 评价",

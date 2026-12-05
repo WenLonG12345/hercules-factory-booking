@@ -60,9 +60,9 @@ export type LandingPage = {
 const en: LandingPage[] = [
   {
     slug: "muay-thai-cheras",
-    title: "Muay Thai in Cheras — Taman Connaught",
+    title: "Muay Thai in Cheras, Taman Connaught",
     description:
-      "Muay Thai gym on Jalan Cerdas, Taman Connaught, Cheras. Evening group classes, kids classes and personal training. Gloves provided, beginners welcome. Book a trial on WhatsApp.",
+      "Muay Thai gym on Jalan Cerdas, Taman Connaught, Cheras. Evening group classes, a Sunday kids class and personal training. Gloves provided, beginners welcome.",
     kicker: "Cheras · Taman Connaught",
     h1: "Muay Thai in Cheras",
     lede: "Hercules Factory is a Muay Thai gym on Jalan Cerdas in Taman Connaught. Evening classes four nights a week, a kids class on Sunday, and coaching that starts wherever you happen to be starting.",
@@ -72,15 +72,15 @@ const en: LandingPage[] = [
         heading: "A neighbourhood gym, not a chain",
         aside: { kind: "photo" },
         body: [
-          "Cheras is big, and most people looking for Muay Thai here end up scrolling through franchise timetables in Mid Valley or Bukit Bintang — thirty minutes of traffic each way before you have thrown a single kick. That commute is the reason most people quit in month two.",
+          "Cheras is big, and most people looking for Muay Thai here end up scrolling through franchise timetables in Mid Valley or Bukit Bintang — thirty minutes of traffic each way before you have thrown a single kick. A commute like that turns one skipped night into a skipped month.",
           "We are in Taman Connaught, the same neighbourhood as the MRT station of that name, on the Kajang Line. If you live in Cheras, Taman Segar, Taman Midah, Bandar Tun Razak or anywhere along Jalan Cheras, training here is a short drive rather than an evening out. There is street parking outside.",
-          "Because we are one gym and not a network, the coach taking your class is the same coach every week. He learns your name, he remembers that your left kick drops, and he tells you about it. That is the whole difference.",
+          "Because we are one gym and not a network, the coach taking your class is the same coach every week. They learn your name, remember that your left kick drops, and tell you about it. That is the whole difference.",
         ],
       },
       {
         heading: "Who trains here",
         body: [
-          "Three groups, in roughly equal numbers. People who want to get fit and are bored of the treadmill. People who have always wanted to learn to fight properly and never had a reason to start. And a smaller group training seriously toward competition.",
+          "Mostly two groups. People who want to get fit and are bored of the treadmill. People who have always wanted to learn to fight properly and never had a reason to start. Then a smaller group training seriously toward competition.",
           "Nobody is separated into levels by ego. A class holds a first-timer and someone three years in, and the pad work is scaled between them. Beginners are not parked in a corner doing jumping jacks — you learn the actual technique on your first night.",
           'Women train in every class. So do people in their forties and fifties, and people who have not exercised in a decade. The honest answer to "am I fit enough for this" is that the class is what makes you fit; you do not need to arrive that way.',
         ],
@@ -155,7 +155,7 @@ const en: LandingPage[] = [
     slug: "muay-thai-kuala-lumpur",
     title: "Muay Thai Classes in Kuala Lumpur",
     description:
-      "Muay Thai training in Kuala Lumpur, based in Taman Connaught, Cheras. Evening group classes, kids classes and one-to-one coaching. Beginners welcome, gloves provided.",
+      "Muay Thai classes in Kuala Lumpur, based in Taman Connaught, Cheras. Evening group classes, kids classes and one-to-one coaching. No lock-in contract.",
     kicker: "Kuala Lumpur",
     h1: "Muay Thai Classes in Kuala Lumpur",
     lede: "There is no shortage of places to hit a bag in KL. There are fewer places where somebody watches you do it and corrects you. Hercules Factory is a Muay Thai gym in Taman Connaught, Cheras, built around coaching rather than class capacity.",
@@ -165,7 +165,7 @@ const en: LandingPage[] = [
         heading: "Why train Muay Thai in KL at all",
         aside: { kind: "photo" },
         body: [
-          "Muay Thai is the most efficient hour of exercise most people will ever do — it works your legs, your core and your lungs at the same time, and it holds your attention in a way a stationary bike never will. You are learning something, so you keep turning up. That is the entire trick to fitness that lasts.",
+          "One hour of Muay Thai works your legs, your core and your lungs at the same time, and it holds your attention in a way a stationary bike never will. You are learning something, so you keep turning up. That is the entire trick to fitness that lasts.",
           "It is also genuinely useful. Eight points of contact, footwork, distance, timing, and the composure that comes from having stood in front of someone who is trying to hit you. None of that is theoretical.",
           "And it is sociable in a way most KL gyms are not. You cannot hold pads for someone without talking to them. People arrive alone and end up with a group.",
         ],
@@ -245,10 +245,10 @@ const en: LandingPage[] = [
     slug: "kids-muay-thai-kl",
     title: "Kids Muay Thai Classes in Cheras, KL",
     description:
-      "Sunday Muay Thai classes for kids in Taman Connaught, Cheras, Kuala Lumpur. Coach-led, discipline first, no equipment to buy. Message us on WhatsApp to book a trial.",
-    kicker: "Kids · Sunday",
+      "Sunday Muay Thai class for kids aged 5 to 10 in Taman Connaught, Cheras, KL. Coach-led, discipline first, gloves provided. Book a trial on WhatsApp.",
+    kicker: "Kids 5–10 · Sunday",
     h1: "Kids Muay Thai Classes in Cheras, KL",
-    lede: "A Sunday Muay Thai class for children at our gym in Taman Connaught. Structure, fitness and a coach who holds them to it — without the shouting.",
+    lede: "A Sunday Muay Thai class for children aged 5 to 10 at our gym in Taman Connaught. Structure, fitness and a coach who holds them to it — without the shouting.",
     breadcrumb: "Kids Muay Thai KL",
     sections: [
       {
@@ -285,6 +285,7 @@ const en: LandingPage[] = [
           kind: "facts",
           title: "For parents",
           rows: [
+            ["Ages", "5 to 10"],
             ["When", "Sunday — WhatsApp for this week's time"],
             ["Where", "Jalan Cerdas, Taman Connaught, Cheras"],
             ["Kit", "Shorts, t-shirt, water bottle"],
@@ -304,7 +305,7 @@ const en: LandingPage[] = [
       {
         question: "What age do you take?",
         answer:
-          "Message us on WhatsApp with your child's age and we will tell you honestly whether the class is a good fit yet. We would rather say wait six months than take a child who will not enjoy it.",
+          "Ages 5 to 10. If your child is near either end of that range, message us on WhatsApp with their age and we will tell you honestly whether the class fits yet. We would rather say wait six months than take a child who will not enjoy it.",
       },
       {
         question: "When is the kids class?",
@@ -334,7 +335,7 @@ const en: LandingPage[] = [
     slug: "muay-thai-for-beginners-kl",
     title: "Muay Thai for Beginners in KL",
     description:
-      "Never trained before? Muay Thai beginner classes in Taman Connaught, Cheras, KL. Gloves provided, no fitness requirement, no contract. Here is exactly what your first class looks like.",
+      "Never trained? Beginner Muay Thai in Taman Connaught, Cheras, KL. Gloves provided, no fitness requirement, no contract. See what your first class looks like.",
     kicker: "Beginners",
     h1: "Muay Thai for Beginners in Kuala Lumpur",
     lede: "The hardest part of Muay Thai is walking in the first time. This page exists to make that easier — here is exactly what happens, what to bring, and what nobody will make you do.",
@@ -437,7 +438,7 @@ const en: LandingPage[] = [
 const zh: LandingPage[] = [
   {
     slug: "muay-thai-cheras",
-    title: "蕉赖泰拳课程 — 康乐花园",
+    title: "蕉赖康乐花园泰拳课程",
     description:
       "位于吉隆坡蕉赖康乐花园 Jalan Cerdas 的泰拳馆。晚间团体课、周日儿童班、私人教练课。提供拳套，新手欢迎。WhatsApp 报名体验课。",
     kicker: "蕉赖 · 康乐花园",
@@ -449,15 +450,15 @@ const zh: LandingPage[] = [
         heading: "社区拳馆，不是连锁品牌",
         aside: { kind: "photo" },
         body: [
-          "蕉赖很大。大部分想学泰拳的人，最后都在看 Mid Valley 或武吉免登的连锁课表——来回塞车一小时，才踢得到第一脚。这段车程，就是多数人练两个月就放弃的真正原因。",
+          "蕉赖很大。大部分想学泰拳的人，最后都在看 Mid Valley 或武吉免登的连锁课表——来回塞车一小时，才踢得到第一脚。这样的车程，很容易让一次缺课变成一个月不去。",
           "我们在康乐花园，和 MRT 加影线的 Taman Connaught 站同一个社区。住在蕉赖、Taman Segar、Taman Midah、Bandar Tun Razak 或 Jalan Cheras 沿线，来这里只是几分钟车程。门口有路边停车位。",
-          "因为我们只有一间馆，不是连锁网络，所以每周带你上课的都是同一位教练。他记得你的名字，也记得你的左踢会掉手——然后会当场纠正你。差别就在这里。",
+          "因为我们只有一间馆，不是连锁网络，所以每周带你上课的都是同一位教练。教练记得你的名字，也记得你的左踢会掉手——然后会当场纠正你。差别就在这里。",
         ],
       },
       {
         heading: "在这里训练的人",
         body: [
-          "大致三类，人数相当。想减脂、练体能，但已经受够跑步机的人；一直想学会真正打拳、只差一个开始理由的人；以及少数认真备赛的选手。",
+          "主要是两类人：想减脂、练体能，但已经受够跑步机的人；一直想学会真正打拳、只差一个开始理由的人。另外还有少数认真备赛的选手。",
           "我们不会按程度把人分开丢在角落。同一堂课里有第一次来的人，也有练了三年的人，打靶的强度会分开调。新手第一晚就学真正的技术，不是在旁边跳开合跳。",
           "每一堂课都有女生。也有四五十岁、十年没运动过的人。「我体能够不够」这个问题，老实的答案是：课本身就是让你变强的过程，你不需要先练好才来。",
         ],
@@ -542,7 +543,7 @@ const zh: LandingPage[] = [
         heading: "为什么在吉隆坡练泰拳",
         aside: { kind: "photo" },
         body: [
-          "泰拳大概是多数人能做到最有效率的一小时运动——同时练腿、核心和心肺，而且它会抓住你的注意力，健身脚踏车做不到这点。因为你在「学东西」，所以你会继续来。长期坚持的秘诀就只有这个。",
+          "一小时的泰拳同时练腿、核心和心肺，而且它会抓住你的注意力，健身脚踏车做不到这点。因为你在「学东西」，所以你会继续来。长期坚持的秘诀就只有这个。",
           "它也真的实用。八个攻击点、步法、距离、时机，以及站在一个要打你的人面前还能保持冷静——这些都不是纸上谈兵。",
           "而且它比大部分吉隆坡的健身房更有人味。你没办法一边帮人拿靶一边不说话。很多人自己一个人来，最后交到一群朋友。",
         ],
@@ -620,12 +621,12 @@ const zh: LandingPage[] = [
   },
   {
     slug: "kids-muay-thai-kl",
-    title: "儿童泰拳课程 — 吉隆坡蕉赖",
+    title: "吉隆坡蕉赖儿童泰拳课程",
     description:
-      "吉隆坡蕉赖康乐花园的周日儿童泰拳班。教练全程带班，重纪律，无需自备装备。WhatsApp 预约体验。",
-    kicker: "儿童班 · 星期日",
+      "吉隆坡蕉赖康乐花园的周日儿童泰拳班，适合 5 到 10 岁。教练全程带班，重纪律，无需自备装备。WhatsApp 预约体验。",
+    kicker: "5–10 岁 · 星期日",
     h1: "吉隆坡蕉赖儿童泰拳班",
-    lede: "康乐花园拳馆的周日儿童泰拳课。有结构、有体能、有一位真的会要求他们的教练——但不靠吼。",
+    lede: "康乐花园拳馆的周日儿童泰拳课，适合 5 到 10 岁。有结构、有体能、有一位真的会要求他们的教练——但不靠吼。",
     breadcrumb: "儿童泰拳",
     sections: [
       {
@@ -662,6 +663,7 @@ const zh: LandingPage[] = [
           kind: "facts",
           title: "给家长",
           rows: [
+            ["年龄", "5 到 10 岁"],
             ["时间", "星期日——请 WhatsApp 确认本周时间"],
             ["地点", "蕉赖康乐花园 Jalan Cerdas"],
             ["装备", "短裤、T 恤、水壶"],
@@ -681,7 +683,7 @@ const zh: LandingPage[] = [
       {
         question: "收几岁的孩子？",
         answer:
-          "WhatsApp 告诉我们孩子的年龄，我们会老实说现在适不适合。宁可请你半年后再来，也不想收一个还不会享受这堂课的孩子。",
+          "5 到 10 岁。如果孩子刚好在这个范围的边缘，WhatsApp 告诉我们年龄，我们会老实说现在适不适合。宁可请你半年后再来，也不想收一个还不会享受这堂课的孩子。",
       },
       {
         question: "儿童班什么时候上？",
@@ -707,7 +709,7 @@ const zh: LandingPage[] = [
   },
   {
     slug: "muay-thai-for-beginners-kl",
-    title: "泰拳新手入门 — 吉隆坡",
+    title: "吉隆坡泰拳新手入门",
     description:
       "完全没基础？吉隆坡蕉赖康乐花园的泰拳新手班。提供拳套、没有体能门槛、没有绑约。这里写清楚你第一堂课会经历什么。",
     kicker: "新手",
@@ -803,6 +805,9 @@ const zh: LandingPage[] = [
 ];
 
 const byLocale: Record<Locale, LandingPage[]> = { en, zh };
+
+/** Bump when the copy above changes. Feeds the sitemap's `lastmod`. */
+export const landingPagesUpdated = "2026-12-05";
 
 /** Slugs are shared across locales, so the English list defines the routes. */
 export const landingPageSlugs = en.map((page) => page.slug);

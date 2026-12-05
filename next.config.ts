@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
     // metadata that ride along with the file.
     serverActions: { bodySizeLimit: "9mb" },
   },
+  // Chinese moved from `/zh` to the unprefixed default. Permanent (308) so
+  // Google carries the old `/zh` URLs' signals over. Runs before the proxy.
+  async redirects() {
+    return [
+      { source: "/zh", destination: "/", permanent: true },
+      { source: "/zh/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       // Seed/demo placeholders until real gym photography is uploaded.

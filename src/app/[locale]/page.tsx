@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { getTranslations } from "next-intl/server";
 import { FaInstagram } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -9,6 +9,7 @@ import { PublicHeader } from "@/components/public-header";
 import { Reveal } from "@/components/reveal";
 import { SiteFab } from "@/components/site-fab";
 import { WhyIcon } from "@/components/why-icon";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { GOOGLE_REVIEWS_URL } from "@/lib/demo-data";
 import { siteUrl } from "@/lib/site";
@@ -58,13 +59,9 @@ export default async function HomePage({
     ? `@${new URL(instagram.url).pathname.replaceAll("/", "")}`
     : null;
 
-  // Google's live rating when the Places key is set, else derived from the
-  // CMS rows on show.
-  const ratingValue =
-    google?.rating ??
-    (reviews.length
-      ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
-      : 0);
+  // Only Google's live figure is printed as a number. Averaging the hand-picked
+  // CMS rows would always say 5.0, which reads as a rating but is a selection.
+  const ratingValue = google?.rating ?? 0;
 
   const wa = (message?: string | null) =>
     whatsappLink(
@@ -79,6 +76,25 @@ export default async function HomePage({
 
   const featureLines = (features?: string | null) =>
     (features ?? "").split("\n").filter((line) => line.trim());
+
+  const heroSrc = (src?: string | null) =>
+    src
+      ? getImageProps({
+          alt: "",
+          fill: true,
+          sizes: "100vw",
+          quality: 75,
+          fetchPriority: "high",
+          loading: "eager",
+          src,
+        }).props
+      : undefined;
+  const desktopProps = heroSrc(content?.heroImageUrl);
+  const mobileProps = heroSrc(content?.heroImageMobileUrl);
+  const heroDesktop = desktopProps?.srcSet;
+  const heroMobile = mobileProps?.srcSet;
+  // The <img> itself is the desktop crop when there is one, else the mobile.
+  const heroImg = desktopProps ?? mobileProps;
 
   const graph = landingJsonLd({
     data,
@@ -104,22 +120,20 @@ export default async function HomePage({
       <main>
         {/* 1 — Hero */}
         <section className="on-dark grain relative flex min-h-[92svh] items-end overflow-hidden bg-paper">
-          {content?.heroImageUrl || content?.heroImageMobileUrl ? (
-            // ponytail: plain <picture>, not next/image — art direction needs
-            // two sources behind a media query, which <Image> cannot express,
-            // and a hidden second <Image> would still be downloaded.
+          {heroDesktop || heroMobile ? (
+            // Art direction needs two sources behind a media query, which
+            // <Image> cannot express, so <picture> carries srcSets built by
+            // `getImageProps`. Both still go through the image optimizer: the
+            // raw R2 upload was a 1.5MB PNG on phones, the slowest thing on
+            // the page and the LCP element.
             <picture>
-              {content.heroImageMobileUrl ? (
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={content.heroImageMobileUrl}
-                />
+              {heroMobile ? (
+                <source media="(max-width: 767px)" srcSet={heroMobile} />
               ) : null}
               <img
+                {...heroImg}
                 alt=""
                 className="ken-burns absolute inset-0 size-full object-cover"
-                fetchPriority="high"
-                src={content.heroImageUrl ?? content.heroImageMobileUrl ?? ""}
               />
             </picture>
           ) : null}
@@ -141,7 +155,7 @@ export default async function HomePage({
               data-reveal
               style={{ "--i": 1 } as React.CSSProperties}
             >
-              {content?.heroHeadline ?? "Muay Thai for everyone"}
+              {content?.heroHeadline ?? "Muay Thai for everyone in Cheras"}
             </h1>
             <p
               className="mt-6 max-w-xl text-(length:--text-lead) leading-relaxed text-ink-dim"
@@ -162,81 +176,67 @@ export default async function HomePage({
           </Reveal>
         </section>
 
-        {/* 2 — Why */}
-        <Reveal as="section" className="mx-auto max-w-6xl px-4 py-24 md:px-8">
+        {/* 2 — Why. A typographic list, not a card grid: the heading holds
+            the left column (sticky on wide screens), the reasons run as ruled
+            rows two-up beside it, icon inline with the title. No ordinals —
+            the reasons are not a sequence. */}
+        <section className="mx-auto grid max-w-6xl gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.5fr)] lg:gap-16">
           <h2
-            className="display section-head text-(length:--text-h2)"
-            data-reveal
+            className="display section-head self-start text-(length:--text-h2) leading-[0.95] lg:sticky lg:top-28"
             id="why"
           >
             {content?.whyTitle ?? "Why Hercules Factory"}
           </h2>
-          {/* Cards, but hard-edged plates — square corners, 2px ink rule, an
-              accent slab on the top edge. The Classes grid below is soft and
-              rounded with photography, so the two never read as one component. */}
-          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {why.map((item, index) => (
+          <ul className="grid gap-x-10 sm:grid-cols-2">
+            {why.map((item) => (
               <li
                 key={item.id}
-                className="flex flex-col border-2 border-ink border-t-[6px] border-t-accent bg-paper-2 p-6"
-                data-reveal
-                style={{ "--i": index } as React.CSSProperties}
+                className="flex gap-4 border-ink border-t-2 py-6"
               >
                 {/* The uploaded CMS icon when there is one, otherwise the Game
-                    Icons mark keyed off the row's emoji. The ordinal stays
-                    opposite it so the ledger reading survives. */}
-                <span
-                  aria-hidden
-                  className="flex h-11 items-center justify-between"
-                >
+                    Icons mark keyed off the row's emoji. */}
+                <span aria-hidden className="shrink-0 pt-0.5">
                   {item.iconUrl ? (
                     <Image
                       alt=""
-                      className="size-11 object-contain"
-                      height={44}
+                      className="size-9 object-contain"
+                      height={36}
                       src={item.iconUrl}
-                      width={44}
+                      width={36}
                     />
                   ) : (
                     <WhyIcon
-                      className="size-11 text-accent"
+                      className="size-9 text-accent"
                       emoji={item.emoji}
                     />
                   )}
-                  <span className="font-black text-sm tabular-nums tracking-[0.2em] text-ink-dim">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </span>
-                <h3 className="display mt-4 text-(length:--text-h3) leading-tight">
-                  {item.title}
-                </h3>
-                {item.description ? (
-                  <p className="mt-3 text-(length:--text-body) leading-7 text-ink-dim">
-                    {item.description}
-                  </p>
-                ) : null}
+                <div className="min-w-0">
+                  <h3 className="display text-xl leading-tight md:text-2xl">
+                    {item.title}
+                  </h3>
+                  {item.description ? (
+                    <p className="mt-2 text-(length:--text-body) leading-7 text-ink-dim">
+                      {item.description}
+                    </p>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </section>
 
         {/* 3 — Classes */}
         <div className="bg-paper-3">
-          <Reveal as="section" className="mx-auto max-w-6xl px-4 py-24 md:px-8">
-            <h2
-              className="display section-head text-(length:--text-h2)"
-              data-reveal
-              id="classes"
-            >
+          <section className="mx-auto max-w-6xl px-4 py-24 md:px-8">
+            <h2 className="display text-(length:--text-h2)" id="classes">
               {content?.classesTitle ?? "Classes"}
             </h2>
             <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {classes.map((offering, index) => (
+              {classes.map((offering) => (
                 <article
                   key={offering.id}
                   className="lift flex flex-col overflow-hidden rounded-2xl border border-hairline bg-paper-2"
-                  data-reveal
-                  style={{ "--i": index } as React.CSSProperties}
                 >
                   {offering.imageUrl ? (
                     <div className="relative aspect-4/5 w-full">
@@ -268,29 +268,93 @@ export default async function HomePage({
                 </article>
               ))}
             </div>
-          </Reveal>
+            {/* Contextual links into the two guides people ask about most.
+                The footer links alone carry almost no weight; a link from the
+                section that names the class tells Google what the page is. */}
+            <p className="mt-10 text-(length:--text-body) text-ink-dim">
+              {t.rich("classGuides", {
+                beginners: (chunks) => (
+                  <Link
+                    className="font-semibold text-ink underline underline-offset-4"
+                    href="/muay-thai-for-beginners-kl"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+                kids: (chunks) => (
+                  <Link
+                    className="font-semibold text-ink underline underline-offset-4"
+                    href="/kids-muay-thai-kl"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          </section>
         </div>
 
-        {/* 3.5 — Pricing: a ruled rate card, not a card grid. The Why section
-            owns the hard-edged plates and Classes owns the rounded photo
-            cards, so the price list takes the third voice — hairline rows,
-            name and features left, the figure right. */}
-        {plans.length ? (
-          <Reveal as="section" className="mx-auto max-w-6xl px-4 py-24 md:px-8">
+        {/* 3.5 — Pricing. The trial leads: it is the cheapest way in and the
+            page's main conversion, so it sits first as an accent plate rather
+            than after three dearer plans. The rest follow as a ruled rate
+            card — hairline rows, name and features left, figure right.
+            The trial's CMS feature lines split in two: the first is the
+            tagline under the name, the rest print as notes under it. */}
+        {plans.length || trial ? (
+          <section className="mx-auto max-w-6xl px-4 py-20 md:px-8 md:py-28">
             <h2
               className="display section-head text-(length:--text-h2)"
-              data-reveal
               id="pricing"
             >
               {content?.pricingTitle ?? "Pricing"}
             </h2>
-            <ul className="mt-14 border-ink border-t-2">
-              {plans.map((plan, index) => (
+
+            {trial ? (
+              <div
+                className="grain relative mt-12 grid gap-6 overflow-hidden bg-accent p-6 text-accent-ink md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10 md:p-10"
+                id="trial"
+              >
+                <div className="relative min-w-0">
+                  <p className="font-black text-xs uppercase tracking-[0.2em] opacity-85">
+                    {t("trialPriceLabel")}
+                  </p>
+                  <h3 className="display mt-2 text-(length:--text-h3) leading-tight">
+                    {trial.name}
+                  </h3>
+                  {trialTagline ? (
+                    <p className="mt-3 text-(length:--text-lead) opacity-90">
+                      {trialTagline}
+                    </p>
+                  ) : null}
+                  {trialNotes.length ? (
+                    <ul className="mt-2 grid gap-1 opacity-90">
+                      {trialNotes.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+                <div className="relative md:text-end">
+                  <p className="display text-(length:--text-price) leading-none tabular-nums">
+                    {price(trial.priceCents)}
+                  </p>
+                  <a
+                    className="cta cta-invert mt-6"
+                    href={wa(trial.whatsappMessage)}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {t("trialCta", { price: price(trial.priceCents) })}
+                  </a>
+                </div>
+              </div>
+            ) : null}
+
+            <ul className="mt-10 border-ink border-t-2">
+              {plans.map((plan) => (
                 <li
                   key={plan.id}
                   className="grid gap-x-10 gap-y-4 border-hairline border-b py-8 sm:grid-cols-[minmax(0,1fr)_auto]"
-                  data-reveal
-                  style={{ "--i": index } as React.CSSProperties}
                 >
                   <div className="min-w-0">
                     <h3 className="display text-(length:--text-h3) leading-tight">
@@ -328,79 +392,7 @@ export default async function HomePage({
                 </li>
               ))}
             </ul>
-          </Reveal>
-        ) : null}
-
-        {/* 3.6 — Trial: the one plan flagged in the CMS, lifted out of the
-            ledger onto an accent ground. It is the only red band on the page,
-            so it reads as the offer rather than as another price row.
-            The CMS feature lines split in two: the first is the tagline under
-            the name, the rest print as notes under the price. */}
-        {trial ? (
-          <div className="grain relative overflow-hidden bg-accent text-accent-ink">
-            <Reveal
-              as="section"
-              className="mx-auto max-w-4xl px-4 py-20 text-center md:px-8 md:py-24"
-            >
-              <h2
-                className="display text-(length:--text-h2) leading-[0.92]"
-                data-reveal
-                id="trial"
-              >
-                {trial.name}
-              </h2>
-              {trialTagline ? (
-                <p
-                  className="mt-4 text-(length:--text-lead) opacity-90"
-                  data-reveal
-                  style={{ "--i": 1 } as React.CSSProperties}
-                >
-                  {trialTagline}
-                </p>
-              ) : null}
-              <p
-                className="display mt-10 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 leading-none tabular-nums"
-                data-reveal
-                style={{ "--i": 2 } as React.CSSProperties}
-              >
-                <span aria-hidden="true" className="not-italic">
-                  🥊
-                </span>
-                <span className="text-(length:--text-h3)">
-                  {t("trialPriceLabel")}
-                </span>
-                <span className="text-(length:--text-price)">
-                  {price(trial.priceCents)}
-                </span>
-                {trial.unit ? (
-                  <span className="font-normal text-(length:--text-body) normal-case tracking-normal opacity-80">
-                    / {trial.unit}
-                  </span>
-                ) : null}
-              </p>
-              {trialNotes.length ? (
-                <ul
-                  className="mt-4 grid gap-1 text-(length:--text-lead) opacity-90"
-                  data-reveal
-                  style={{ "--i": 3 } as React.CSSProperties}
-                >
-                  {trialNotes.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              ) : null}
-              <a
-                className="cta cta-invert mt-10"
-                data-reveal
-                href={wa(trial.whatsappMessage)}
-                rel="noreferrer"
-                style={{ "--i": 4 } as React.CSSProperties}
-                target="_blank"
-              >
-                {t("trialCta", { price: price(trial.priceCents) })}
-              </a>
-            </Reveal>
-          </div>
+          </section>
         ) : null}
 
         {/* 3.7 — Promotion: one 9:16 poster at a time, straight to WhatsApp.
@@ -408,16 +400,12 @@ export default async function HomePage({
             card grids around it. */}
         {promo ? (
           <div className="on-dark grain relative overflow-hidden bg-paper">
-            <Reveal
-              as="section"
-              className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 md:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] md:gap-16 md:px-8"
-            >
+            <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 md:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] md:gap-16 md:px-8">
               <div className="promo-frame mx-auto w-full max-w-80 md:mx-0">
                 <PhotoProvider maskOpacity={0.9}>
                   <ZoomImage
                     alt={promo.title}
                     className="promo-poster lift cursor-zoom-in"
-                    data-reveal
                     height={1600}
                     sizes="(min-width: 768px) 340px, 80vw"
                     src={promo.imageUrl}
@@ -426,26 +414,16 @@ export default async function HomePage({
                 </PhotoProvider>
               </div>
               <div>
-                <p
-                  className="text-sm font-black uppercase tracking-[0.32em] text-accent-2"
-                  data-reveal
-                  style={{ "--i": 1 } as React.CSSProperties}
-                >
+                <p className="text-sm font-black uppercase tracking-[0.32em] text-accent-2">
                   {content?.promotionsTitle ?? "Promotions"}
                 </p>
                 <h2
                   className="display mt-4 text-(length:--text-h2) leading-[0.92]"
-                  data-reveal
                   id="promotions"
-                  style={{ "--i": 2 } as React.CSSProperties}
                 >
                   {promo.title}
                 </h2>
-                <div
-                  className="mt-10"
-                  data-reveal
-                  style={{ "--i": 3 } as React.CSSProperties}
-                >
+                <div className="mt-10">
                   <a
                     className="cta"
                     href={wa(promo.whatsappMessage)}
@@ -456,23 +434,16 @@ export default async function HomePage({
                   </a>
                 </div>
               </div>
-            </Reveal>
+            </section>
           </div>
         ) : null}
 
         {/* 4 — Gallery */}
-        <Reveal as="section" className="mx-auto max-w-6xl px-4 py-24 md:px-8">
-          <h2
-            className="display section-head text-(length:--text-h2)"
-            data-reveal
-            id="gallery"
-          >
+        <section className="mx-auto max-w-6xl px-4 pt-16 pb-20 md:px-8 md:pt-20">
+          <h2 className="display text-(length:--text-h2)" id="gallery">
             {content?.galleryTitle ?? "Gallery"}
           </h2>
-          <p
-            className="mt-4 max-w-xl text-(length:--text-lead) text-ink-dim"
-            data-reveal
-          >
+          <p className="mt-4 max-w-xl text-(length:--text-lead) text-ink-dim">
             {t("galleryBlurb")}
           </p>
           {/* Every cell is a square of either one or two units, so the rows
@@ -491,8 +462,6 @@ export default async function HomePage({
                   className={`lift relative aspect-square overflow-hidden rounded-xl border border-hairline ${
                     index === 0 ? "sm:col-span-2 sm:row-span-2" : ""
                   }`}
-                  data-reveal
-                  style={{ "--i": index } as React.CSSProperties}
                 >
                   <ZoomImage
                     alt={image.alt}
@@ -534,10 +503,8 @@ export default async function HomePage({
             {instagram ? (
               <a
                 className="lift relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl bg-accent p-4 text-accent-ink md:p-6"
-                data-reveal
                 href={instagram.url}
                 rel="noreferrer"
-                style={{ "--i": gallery.length } as React.CSSProperties}
                 target="_blank"
               >
                 <FaInstagram aria-hidden className="size-7 md:size-9" />
@@ -554,7 +521,7 @@ export default async function HomePage({
               </a>
             ) : null}
           </div>
-        </Reveal>
+        </section>
 
         {/* 5 — Reviews. Rating plate + a ruled ledger of the newest five —
             no cards, no avatars. The plate's figures are Google's live totals
@@ -562,40 +529,39 @@ export default async function HomePage({
             CMS rows on show. */}
         {reviews.length ? (
           <div className="bg-paper-3">
-            <Reveal
-              as="section"
-              className="mx-auto max-w-6xl px-4 py-24 md:px-8"
-            >
-              <h2
-                className="display section-head text-(length:--text-h2)"
-                data-reveal
-                id="reviews"
-              >
+            <section className="mx-auto max-w-6xl px-4 py-24 md:px-8">
+              <h2 className="display text-(length:--text-h2)" id="reviews">
                 {content?.testimonialsTitle ?? "What members say"}
               </h2>
 
               <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-16">
-                <aside
-                  className="plate self-start p-6 md:sticky md:top-28"
-                  data-reveal
-                >
-                  <p className="display text-(length:--text-price) leading-none tabular-nums">
-                    {ratingValue.toFixed(1)}
-                  </p>
-                  <p className="mt-2 text-accent text-xl leading-none">
-                    <span aria-hidden>
-                      {"★".repeat(Math.round(ratingValue))}
-                    </span>
-                    <span className="sr-only">
-                      {t("starsLabel", { rating: ratingValue.toFixed(1) })}
-                    </span>
-                  </p>
+                <aside className="plate self-start p-6 md:sticky md:top-28">
                   {google ? (
-                    <p className="mt-5 flex items-center gap-2 text-ink-dim text-sm">
-                      <FcGoogle aria-hidden className="size-4 shrink-0" />
-                      {t("reviewsNewest")}
+                    <>
+                      <p className="display text-(length:--text-price) leading-none tabular-nums">
+                        {ratingValue.toFixed(1)}
+                      </p>
+                      <p className="mt-2 text-accent text-xl leading-none">
+                        <span aria-hidden>
+                          {"★".repeat(Math.round(ratingValue))}
+                        </span>
+                        <span className="sr-only">
+                          {t("starsLabel", { rating: ratingValue.toFixed(1) })}
+                        </span>
+                      </p>
+                      <p className="mt-5 flex items-center gap-2 text-ink-dim text-sm">
+                        <FcGoogle aria-hidden className="size-4 shrink-0" />
+                        {google.count
+                          ? t("reviewsCount", { count: google.count })
+                          : t("reviewsNewest")}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="flex items-center gap-2 font-semibold text-sm">
+                      <FcGoogle aria-hidden className="size-5 shrink-0" />
+                      {t("reviewsSelected")}
                     </p>
-                  ) : null}
+                  )}
                   <a
                     className="cta mt-6 w-full"
                     href={GOOGLE_REVIEWS_URL}
@@ -607,12 +573,10 @@ export default async function HomePage({
                 </aside>
 
                 <ol className="border-ink border-y-2">
-                  {reviews.map((review, index) => (
+                  {reviews.map((review) => (
                     <li
                       key={review.id}
                       className="border-hairline border-b py-7 last:border-b-0"
-                      data-reveal
-                      style={{ "--i": index } as React.CSSProperties}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <p className="text-accent text-sm leading-none">
@@ -649,68 +613,50 @@ export default async function HomePage({
                   ))}
                 </ol>
               </div>
-            </Reveal>
+            </section>
           </div>
         ) : null}
 
-        {/* 6 — FAQ */}
-        <Reveal as="section" className="mx-auto max-w-4xl px-4 py-24 md:px-8">
-          <h2
-            className="display section-head mb-12 text-(length:--text-h2)"
-            data-reveal
-            id="faq"
-          >
-            {content?.faqTitle ?? "FAQ"}
-          </h2>
-          <FaqAccordion items={faq} />
-        </Reveal>
+        {/* 6 + 7 — FAQ and location as one diptych: the questions take the
+            wide column, the address and map stand beside them. Two short
+            sections that each left half a row empty now fill one. */}
+        <div className="mx-auto grid max-w-6xl gap-16 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
+          <section>
+            <h2 className="display mb-10 text-(length:--text-h2)" id="faq">
+              {content?.faqTitle ?? "FAQ"}
+            </h2>
+            <FaqAccordion items={faq} />
+          </section>
 
-        {/* 7 — Location */}
-        <Reveal as="section" className="mx-auto max-w-6xl px-4 py-24 md:px-8">
-          <h2
-            className="display section-head text-(length:--text-h2)"
-            data-reveal
-            id="location"
-          >
-            {content?.locationTitle ?? "Find us"}
-          </h2>
-          <p
-            className="mt-6 max-w-xl text-(length:--text-lead) text-ink-dim"
-            data-reveal
-          >
-            {content?.locationAddress}
-          </p>
-          {content?.mapEmbedUrl ? (
-            <div
-              className="mt-10 overflow-hidden rounded-2xl border border-hairline"
-              data-reveal
-            >
-              <iframe
-                allowFullScreen
-                className="aspect-video w-full"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src={content.mapEmbedUrl}
-                title={t("mapTitle")}
-              />
-            </div>
-          ) : null}
-        </Reveal>
+          <section className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="display text-(length:--text-h2)" id="location">
+              {content?.locationTitle ?? "Find us"}
+            </h2>
+            <p className="mt-6 text-(length:--text-lead) text-ink-dim">
+              {content?.locationAddress}
+            </p>
+            {content?.mapEmbedUrl ? (
+              <div className="mt-8 overflow-hidden rounded-2xl border border-hairline">
+                <iframe
+                  allowFullScreen
+                  className="aspect-4/3 w-full"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src={content.mapEmbedUrl}
+                  title={t("mapTitle")}
+                />
+              </div>
+            ) : null}
+          </section>
+        </div>
 
         {/* 8 — Closing CTA */}
-        <Reveal as="section" className="on-dark bg-paper">
+        <section className="on-dark bg-paper">
           <div className="mx-auto max-w-6xl px-4 py-28 md:px-8 md:py-36">
-            <p
-              className="text-sm font-black uppercase tracking-[0.32em] text-accent-2"
-              data-reveal
-            >
+            <p className="text-sm font-black uppercase tracking-[0.32em] text-accent-2">
               {t("closingKicker")}
             </p>
-            <h2
-              className="display mt-5 max-w-4xl text-(length:--text-h2)"
-              data-reveal
-              style={{ "--i": 1 } as React.CSSProperties}
-            >
+            <h2 className="display mt-5 max-w-4xl text-(length:--text-h2)">
               {t.rich("closingTitle", {
                 br: () => <br />,
                 accent: (chunks) => (
@@ -718,18 +664,10 @@ export default async function HomePage({
                 ),
               })}
             </h2>
-            <p
-              className="mt-6 max-w-xl text-(length:--text-lead) leading-relaxed text-ink-dim"
-              data-reveal
-              style={{ "--i": 2 } as React.CSSProperties}
-            >
+            <p className="mt-6 max-w-xl text-(length:--text-lead) leading-relaxed text-ink-dim">
               {t("closingBody")}
             </p>
-            <div
-              className="mt-10 flex flex-wrap gap-4"
-              data-reveal
-              style={{ "--i": 3 } as React.CSSProperties}
-            >
+            <div className="mt-10 flex flex-wrap gap-4">
               <a className="cta" href={wa()} rel="noreferrer" target="_blank">
                 {content?.primaryCtaText ?? "BOOK A CLASS"}
               </a>
@@ -738,7 +676,7 @@ export default async function HomePage({
               </a>
             </div>
           </div>
-        </Reveal>
+        </section>
       </main>
 
       <SiteFab

@@ -1,4 +1,4 @@
-import { landingPageSlugs } from "@/lib/landing-pages";
+import { getLandingPage, landingPageSlugs } from "@/lib/landing-pages";
 import { siteUrl } from "@/lib/site";
 import { getLandingData } from "@/server/services/queries";
 
@@ -46,7 +46,7 @@ export async function GET() {
     "## Hours",
     "",
     "- Group classes: Monday, Tuesday, Thursday and Friday, 7:00pm-10:00pm",
-    "- Kids class: Sunday (confirm the time on WhatsApp)",
+    "- Kids class (ages 5 to 10): Sunday (confirm the time on WhatsApp)",
     "- Personal training: by appointment",
     "",
     "## Classes",
@@ -61,7 +61,9 @@ export async function GET() {
     "",
     ...pricing.map(
       (plan) =>
-        `- ${plan.name}: ${ringgit(plan.priceCents)}${plan.unit ? ` per ${plan.unit}` : ""}`,
+        // The flagged plan is the trial; say so, or an engine reads its name
+        // as just another package.
+        `- ${plan.name}: ${ringgit(plan.priceCents)}${plan.unit ? ` per ${plan.unit}` : ""}${plan.highlight ? " (trial, first class only)" : ""}`,
     ),
     "",
     "## Good to know",
@@ -76,9 +78,12 @@ export async function GET() {
     "",
     "## Pages",
     "",
-    `- [Home](${siteUrl}/): classes, prices, gallery, reviews and location`,
-    ...landingPageSlugs.map((slug) => `- [${slug}](${siteUrl}/${slug})`),
-    `- [Chinese (简体中文)](${siteUrl}/zh)`,
+    `- [Home](${siteUrl}/en): classes, prices, gallery, reviews and location`,
+    ...landingPageSlugs.map((slug) => {
+      const page = getLandingPage("en", slug);
+      return `- [${page?.title ?? slug}](${siteUrl}/en/${slug}): ${page?.description ?? ""}`.trim();
+    }),
+    `- [Chinese (简体中文), the default](${siteUrl}/)`,
     "",
     "## Questions and answers",
     "",

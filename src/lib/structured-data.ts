@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/routing";
+import { type Locale, routing } from "@/i18n/routing";
 import type { LandingPage } from "@/lib/landing-pages";
 import type { LandingData } from "@/server/services/queries";
 
@@ -23,7 +23,8 @@ export function landingJsonLd({
   description: string;
 }) {
   const { content, classes, pricing, faq, gallery, social } = data;
-  const pageUrl = locale === "en" ? siteUrl : `${siteUrl}/${locale}`;
+  const pageUrl =
+    locale === routing.defaultLocale ? siteUrl : `${siteUrl}/${locale}`;
   const gymId = `${siteUrl}/#gym`;
   const websiteId = `${siteUrl}/#website`;
   const inLanguage = locale === "zh" ? "zh-Hans" : "en-MY";
@@ -80,8 +81,10 @@ export function landingJsonLd({
     ...(content?.mapEmbedUrl
       ? { hasMap: content.mapEmbedUrl.replace(/[&?]output=embed$/, "") }
       : {}),
+    // Profiles only. A wa.me chat link is not an identity for the entity, and
+    // listing it dilutes the ones that are (Instagram, the Business Profile).
     sameAs: [
-      ...social.map((link) => link.url),
+      ...social.map((link) => link.url).filter((url) => !url.includes("wa.me")),
       ...(content?.googleReviewUrl ? [content.googleReviewUrl] : []),
     ],
     currenciesAccepted: "MYR",
@@ -196,7 +199,8 @@ export function landingPageJsonLd({
   locale: Locale;
   siteUrl: string;
 }) {
-  const home = locale === "en" ? siteUrl : `${siteUrl}/${locale}`;
+  const home =
+    locale === routing.defaultLocale ? siteUrl : `${siteUrl}/${locale}`;
   const pageUrl = `${home}/${page.slug}`;
   const inLanguage = locale === "zh" ? "zh-Hans" : "en-MY";
 

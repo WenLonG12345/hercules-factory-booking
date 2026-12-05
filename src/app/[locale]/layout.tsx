@@ -70,7 +70,7 @@ export async function generateMetadata({
     ],
     alternates: {
       canonical: locale === routing.defaultLocale ? "/" : `/${locale}`,
-      languages: { en: "/", zh: "/zh", "x-default": "/" },
+      languages: { zh: "/", en: "/en", "x-default": "/" },
     },
     openGraph: {
       title: t("ogTitle"),
@@ -79,11 +79,11 @@ export async function generateMetadata({
       siteName: "Hercules Factory",
       images: [
         {
-          url: "/og-image.png",
+          url: "/og-image.jpg",
           width: 1730,
           height: 909,
           alt: "Hercules Factory — Muay Thai for everyone in Cheras.",
-          type: "image/png",
+          type: "image/jpeg",
         },
       ],
       locale: locale === "zh" ? "zh_MY" : "en_MY",
@@ -93,7 +93,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("ogTitle"),
       description: t("ogDescription"),
-      images: ["/og-image.png"],
+      images: ["/og-image.jpg"],
     },
     icons: {
       icon: [

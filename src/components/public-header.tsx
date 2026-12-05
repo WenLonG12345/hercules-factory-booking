@@ -18,8 +18,11 @@ const LINKS = [
 ] as const;
 
 /**
- * N5 floating pill — always dark, so it holds up over both the hero photograph
- * and the light paper below it. Shrinks once the hero is behind it.
+ * Full-width bar, edge to edge, always dark so it holds up over the dark hero
+ * and the light paper below it. The content inside lines up with the page's
+ * own max-w-6xl column, so the logo sits over the H1 and the CTA over the
+ * photograph's right edge. It firms up from translucent to solid once the
+ * hero is behind it; nothing resizes.
  */
 export function PublicHeader({
   ctaHref,
@@ -39,36 +42,34 @@ export function PublicHeader({
   }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-4">
-      <div
-        className={`on-dark pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-3 rounded-full border border-hairline px-3 backdrop-blur transition-all duration-300 sm:px-4 ${
-          scrolled
-            ? "bg-[color-mix(in_oklab,var(--color-paper)_92%,transparent)] py-2 shadow-pill"
-            : "bg-[color-mix(in_oklab,var(--color-paper)_58%,transparent)] py-2.5"
-        }`}
-      >
-        <Link className="flex items-center gap-2.5" href="/">
+    <header
+      className={`on-dark fixed inset-x-0 top-0 z-40 border-b backdrop-blur transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled
+          ? "border-hairline bg-[color-mix(in_oklab,var(--color-paper)_94%,transparent)] shadow-pill"
+          : "border-transparent bg-[color-mix(in_oklab,var(--color-paper)_55%,transparent)]"
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:h-[4.5rem] md:px-6 lg:px-8">
+        <Link className="flex shrink-0 items-center gap-2.5" href="/">
           <Image
             alt="Hercules Factory logo"
-            className={`rounded-full transition-all duration-300 ${
-              scrolled ? "size-8" : "size-10"
-            }`}
+            className="size-9 rounded-full md:size-10"
             height={40}
-            priority
+            preload
             src="/logo.png"
             width={40}
           />
-          {/* Wordmark drops out under 430px so the pill never wraps to two lines. */}
+          {/* Wordmark drops out under 430px so the bar never wraps. */}
           <span className="hidden font-display text-xs font-black uppercase tracking-[0.14em] min-[430px]:inline sm:text-sm">
             Hercules Factory
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-ink-dim md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-ink-dim md:flex">
           {LINKS.map((link) => (
             <a
               key={link.href}
-              className="transition hover:text-ink"
+              className="whitespace-nowrap transition-colors hover:text-ink"
               href={link.href}
             >
               {t(link.key)}
@@ -76,7 +77,7 @@ export function PublicHeader({
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <LocaleSwitcher />
           <a
             className="cta cta-sm"

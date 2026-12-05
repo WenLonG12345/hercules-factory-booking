@@ -12,22 +12,17 @@ export function FaqAccordion({
 
   return (
     <ul className="border-t border-hairline">
-      {items.map((item, index) => {
+      {items.map((item) => {
         const open = openId === item.id;
         return (
-          <li
-            key={item.id}
-            className="border-b border-hairline"
-            data-reveal
-            style={{ "--i": index } as React.CSSProperties}
-          >
+          <li key={item.id} className="border-b border-hairline">
             <button
               aria-expanded={open}
               className="flex w-full items-center justify-between gap-6 py-6 text-left"
               onClick={() => setOpenId(open ? null : item.id)}
               type="button"
             >
-              <span className="font-display text-(length:--text-h3) font-bold uppercase tracking-tight">
+              <span className="font-semibold text-(length:--text-lead) leading-snug">
                 {item.question}
               </span>
               <Plus
@@ -38,7 +33,9 @@ export function FaqAccordion({
             </button>
             <div className="accordion-panel" data-open={open}>
               <div>
-                <p className="pb-6 text-ink-dim">{item.answer}</p>
+                <p className="max-w-prose whitespace-pre-line pb-6 text-(length:--text-body) leading-7 text-ink-dim">
+                  {item.answer}
+                </p>
               </div>
             </div>
           </li>

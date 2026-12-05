@@ -13,13 +13,13 @@ import { routing } from "./routing";
  * The admin layout passes `locale`/`messages` to `NextIntlClientProvider`
  * explicitly, but the server-side provider still calls into this config for
  * `formats`/`now`/`timeZone` — so an absent param must fall back to English
- * rather than 404 the whole portal.
+ * rather than 404 the whole portal (not `defaultLocale`, which is zh).
  */
 export default getRequestConfig(async () => {
   const requested = await rootParams.locale();
   const locale =
     requested === undefined
-      ? routing.defaultLocale
+      ? "en"
       : hasLocale(routing.locales, requested)
         ? requested
         : notFound();

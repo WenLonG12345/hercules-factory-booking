@@ -68,6 +68,18 @@ export async function generateMetadata({
       siteName: "Hercules Factory",
       locale: locale === "zh" ? "zh_MY" : "en_MY",
       type: "article",
+      // Next merges metadata shallowly: an `openGraph` here replaces the
+      // layout's whole object, image included, so a shared link showed no
+      // preview. Restated rather than lost.
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1730,
+          height: 909,
+          alt: page.h1,
+          type: "image/jpeg",
+        },
+      ],
     },
   };
 }

@@ -1,12 +1,13 @@
 /* Hallmark · genre: editorial · macrostructure: Marquee Hero (banded) · theme: Sport
  * paper band: light · display: display-condensed (roman) · accent hue: warm red
- * nav: N5 floating pill (dark, persistent) · footer: Ft5 statement
+ * nav: full-width bar (dark, persistent; owner's call) · footer: Ft5 statement
  * enrichment: none — hero photograph is user-owned
- * why section: hard-edged plate cards (square corners · 2px ink · accent top
- *   slab), deliberately unlike the soft rounded Classes grid — 2026-08-15
+ * why section: typographic ruled list beside a sticky head, icon inline, no
+ *   ordinals — replaced the 6-card icon-tile grid 2026-12-05
  * why marks: Game Icons silhouettes (react-icons/gi) keyed off the row emoji,
- *   accent-filled, ordinal opposite it in the card head — 2026-08-15. CC BY 3.0.
- * pre-emit critique: P4 H5 E5 S4 R5 V4
+ *   accent-filled — 2026-08-15. CC BY 3.0.
+ * motion: one entrance (hero reveal); everything below simply renders
+ * pre-emit critique: P4 H5 E4 S4 R5 V4
  */
 @import "tailwindcss";
 
@@ -123,6 +124,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Anchored headings land below the fixed header bar, not under it. */
+:where([id]) {
+  scroll-margin-top: 5.5rem;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -146,6 +152,9 @@ body {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.02em;
+  /* Archivo Black caps at -0.02em tracking close the word gap until
+     "GROUP CLASS" reads as one word. */
+  word-spacing: 0.12em;
   overflow-wrap: anywhere;
   min-width: 0;
 }

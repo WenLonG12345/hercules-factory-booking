@@ -2,8 +2,8 @@
   "Metadata": {
     "title": "Muay Thai Cheras & KL | Hercules Factory",
     "description": "Muay Thai gym in Taman Connaught, Cheras, Kuala Lumpur. Beginner, kids and fighter classes plus personal training. Book a trial on WhatsApp.",
-    "ogTitle": "Hercules Factory — Muay Thai in Cheras, KL",
-    "ogDescription": "Muay Thai for everyone in Cheras, Kuala Lumpur. Beginners. Fitness. Fighters. Book a class on WhatsApp."
+    "ogTitle": "Hercules Factory: Muay Thai for everyone in Cheras, KL",
+    "ogDescription": "Evening Muay Thai classes in Taman Connaught, Cheras. Beginners, fitness and fighters. Gloves provided. Book a trial on WhatsApp."
   },
   "Nav": {
     "why": "Why",
@@ -33,7 +33,10 @@
     "closingTitle": "Train hard.<br></br><accent>Everyone starts</accent> somewhere.",
     "closingBody": "Tell us what you're after — beginners, fitness, or fighting. We'll put you in the right class.",
     "seeClasses": "See the classes",
-    "mapTitle": "Hercules Factory location"
+    "mapTitle": "Hercules Factory location",
+    "classGuides": "New to Muay Thai? <beginners>Here is what your first class looks like</beginners>. Bringing a child? <kids>See how the Sunday kids class runs</kids>.",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}} on Google",
+    "reviewsSelected": "Selected reviews from Google"
   },
   "Fab": {
     "googleReview": "Review on Google",

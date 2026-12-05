@@ -25,13 +25,14 @@ export async function getGoogleReviews(locale: Locale) {
     const res = await fetch(url, {
       headers: {
         "X-Goog-Api-Key": key,
-        "X-Goog-FieldMask": "rating,reviews",
+        "X-Goog-FieldMask": "rating,userRatingCount,reviews",
       },
       next: { revalidate: 86_400 },
     });
     if (!res.ok) return null;
     const place = (await res.json()) as {
       rating?: number;
+      userRatingCount?: number;
       reviews?: Array<{
         name: string;
         rating: number;
@@ -43,6 +44,7 @@ export async function getGoogleReviews(locale: Locale) {
 
     return {
       rating: place.rating ?? 0,
+      count: place.userRatingCount ?? 0,
       // Same shape as a `testimonials` row so the page and the /[slug] pages
       // render either source without a branch. Star-only reviews are skipped.
       reviews: (place.reviews ?? [])
