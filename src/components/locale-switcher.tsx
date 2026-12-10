@@ -1,13 +1,14 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { usePathname } from "@/i18n/navigation";
+import { localePath, routing } from "@/i18n/routing";
 
 /**
  * Two links rather than a dropdown — there are exactly two locales, and links
- * keep it crawlable and working without JS. next-intl's `Link` also stores the
- * choice in a cookie, so the next visit lands on the right locale.
+ * keep it crawlable and working without JS. Plain `<a>` with the final URL
+ * (`/…` for Chinese, `/en/…` for English): next-intl's `Link locale=…` renders
+ * the default locale as `/zh/…`, which only exists to 308 back to `/…`.
  */
 export function LocaleSwitcher() {
   const t = useTranslations("LocaleSwitcher");
@@ -20,7 +21,7 @@ export function LocaleSwitcher() {
       className="flex items-center rounded-full border border-hairline p-0.5 text-[0.6875rem] font-black uppercase tracking-[0.1em]"
     >
       {routing.locales.map((locale) => (
-        <Link
+        <a
           key={locale}
           aria-current={locale === active ? "true" : undefined}
           className={`rounded-full px-2 py-1 transition sm:px-2.5 ${
@@ -28,11 +29,11 @@ export function LocaleSwitcher() {
               ? "bg-accent text-accent-ink"
               : "text-ink-dim hover:text-ink"
           }`}
-          href={pathname}
-          locale={locale}
+          href={localePath(locale, pathname)}
+          hrefLang={locale}
         >
           {t(locale)}
-        </Link>
+        </a>
       ))}
     </nav>
   );
