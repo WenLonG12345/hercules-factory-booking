@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { type Locale, localePath } from "@/i18n/routing";
 
-// Rooted at `/`, not bare fragments — the header also sits on the landing
-// pages under `/[slug]`, where `#classes` would scroll to nothing.
+// Rooted at the homepage, not bare fragments — the header also sits on the
+// landing pages under `/[slug]`, where `#classes` would scroll to nothing.
+// Localised at render: on `/en` pages they point at `/en#…`, not the Chinese
+// homepage.
 const LINKS = [
   { href: "/#why", key: "why" },
   { href: "/#classes", key: "classes" },
@@ -32,6 +35,7 @@ export function PublicHeader({
   ctaText: string;
 }) {
   const t = useTranslations("Nav");
+  const locale = useLocale() as Locale;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -50,7 +54,10 @@ export function PublicHeader({
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:h-[4.5rem] md:px-6 lg:px-8">
-        <Link className="flex shrink-0 items-center gap-2.5" href="/">
+        <Link
+          className="flex shrink-0 items-center gap-2.5"
+          href={localePath(locale)}
+        >
           <Image
             alt="Hercules Factory logo"
             className="size-9 rounded-full md:size-10"
@@ -70,7 +77,7 @@ export function PublicHeader({
             <a
               key={link.href}
               className="whitespace-nowrap transition-colors hover:text-ink"
-              href={link.href}
+              href={localePath(locale, link.href)}
             >
               {t(link.key)}
             </a>

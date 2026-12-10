@@ -3,6 +3,16 @@ import type { LandingPage } from "@/lib/landing-pages";
 import type { LandingData } from "@/server/services/queries";
 
 /**
+ * The Google Business Profile, by its permanent Maps CID (place
+ * 0x31cc3548a91fbd01:0x94754fdf00884ff8, kgmid /g/11vzp4b0lw). The CMS's
+ * review link is a `share.google` short URL that bounces through a Google
+ * search page, which is fine for a "leave a review" button but is not an
+ * identity a crawler can resolve — `sameAs` gets the stable form instead.
+ */
+const GOOGLE_BUSINESS_PROFILE_URL =
+  "https://maps.google.com/?cid=10697544309093715960";
+
+/**
  * The landing page's JSON-LD `@graph`.
  *
  * No `review` / `aggregateRating` node: Google ignores review markup a business
@@ -57,15 +67,26 @@ export function landingJsonLd({
       postalCode: "56000",
       addressCountry: "MY",
     },
-    // Mat time only. The kids class runs Sundays and PT is by appointment, but
-    // neither has a fixed clock time to publish, and a wrong one in schema is
-    // worse than a missing one.
+    // The Business Profile's pin, so the entity and the map listing line up.
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 3.0813408,
+      longitude: 101.7367456,
+    },
+    // Mat time. Sunday is the kids class, 1–2pm as published in the site's own
+    // "training hours" FAQ (CMS). PT is by appointment, so it has no hours.
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Thursday", "Friday"],
         opens: "19:00",
         closes: "22:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "Sunday",
+        opens: "13:00",
+        closes: "14:00",
       },
     ],
     areaServed: [
@@ -83,9 +104,10 @@ export function landingJsonLd({
       : {}),
     // Profiles only. A wa.me chat link is not an identity for the entity, and
     // listing it dilutes the ones that are (Instagram, the Business Profile).
+    // New profiles (Facebook, TikTok) go in through the CMS social links.
     sameAs: [
       ...social.map((link) => link.url).filter((url) => !url.includes("wa.me")),
-      ...(content?.googleReviewUrl ? [content.googleReviewUrl] : []),
+      GOOGLE_BUSINESS_PROFILE_URL,
     ],
     currenciesAccepted: "MYR",
     ...(prices.length
